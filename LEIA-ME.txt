@@ -1,0 +1,10 @@
+SITE SOS ESTÚDIO — PRONTO PARA PUBLICAR
+
+1. Extraia o ZIP.
+2. Abra index.html para visualizar.
+3. Para publicar gratuitamente, arraste a pasta no Netlify Drop ou use GitHub Pages.
+
+ANTES DE PUBLICAR:
+- Troque 5567999999999 pelo WhatsApp oficial.
+- Confirme Instagram e e-mail.
+- Substitua as imagens do portfólio pelos trabalhos reais quando desejar.

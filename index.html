@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SOS Studio — Comunicação audiovisual estratégica para empresas e empreendedores." />
+  <meta property="og:title" content="SOS Studio — Comunicação Audiovisual Estratégica" />
+  <meta property="og:description" content="Sua marca merece ser vista da forma que ela é." />
+  <meta name="theme-color" content="#080808" />
+  <title>SOS Estúdio — Comunicação Audiovisual Estratégica</title>
+  <style>
+    :root {
+      --black:#070707;
+      --black-2:#111111;
+      --white:#ffffff;
+      --gray-1:#f3f3f3;
+      --gray-2:#c8c8c8;
+      --gray-3:#8d8d8d;
+      --line:rgba(255,255,255,.14);
+      --max:1180px;
+      --radius:26px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:var(--black);
+      color:var(--white);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+
+    .site-header{
+      position:fixed; inset:0 0 auto 0; z-index:50;
+      transition:.35s ease;
+      border-bottom:1px solid transparent;
+    }
+    .site-header.scrolled{
+      background:rgba(7,7,7,.88);
+      backdrop-filter:blur(18px);
+      border-color:var(--line);
+    }
+    .header-inner{
+      height:82px; display:flex; align-items:center; justify-content:space-between; gap:24px;
+    }
+    .brand{font-weight:800; letter-spacing:-.04em; font-size:1.2rem; white-space:nowrap}
+    .nav{display:flex;align-items:center;gap:28px;font-size:.92rem;color:#dedede}
+    .nav a{position:relative}
+    .nav a:not(.button)::after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:1px;background:#fff;transition:.25s}
+    .nav a:hover::after{width:100%}
+    .button{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      min-height:50px; padding:0 22px; border:1px solid rgba(255,255,255,.45);
+      border-radius:999px; background:#2800bb; color:#111; font-weight:700;
+      transition:transform .25s ease, background .25s ease, color .25s ease;
+    }
+    .button:hover{transform:translateY(-2px);background:transparent;color:#fff}
+    .button.dark{background:#111;color:#fff;border-color:#111}
+    .button.dark:hover{background:#fff;color:#111}
+    .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+
+    .hero{
+      min-height:110svh; display:grid; place-items:center; position:relative; isolation:isolate;
+      background:
+        radial-gradient(circle at 78% 23%, rgba(255,255,255,.15), transparent 28%),
+        radial-gradient(circle at 18% 75%, rgba(255,255,255,.07), transparent 30%),
+        linear-gradient(135deg,#070707 0%,#151515 46%,#050505 100%);
+      overflow:hidden;
+    }
+    .hero::before{
+      content:""; position:absolute; inset:-20%; z-index:-2;
+      background:
+        linear-gradient(100deg, transparent 35%, rgba(255,255,255,.035) 36%, transparent 37%),
+        linear-gradient(8deg, transparent 47%, rgba(255,255,255,.025) 48%, transparent 49%);
+      transform:rotate(-8deg) scale(1.15);
+    }
+    .hero::after{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,.78));
+    }
+    .hero-content{padding-top:100px;text-align:center;max-width:940px;margin:auto}
+    .eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.24em;font-size:.73rem;color:#d0d0d0;margin-bottom:26px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(3.3rem,8vw,7.6rem);line-height:.92;letter-spacing:-.065em;margin-bottom:34px}
+    .hero p{max-width:760px;margin:0 auto 34px;color:#d0d0d0;font-size:clamp(1rem,2vw,1.28rem);line-height:1.7}
+    .hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+    .button.secondary{background:transparent;color:#fff}
+    .button.secondary:hover{background:#fff;color:#111}
+    .scroll-mark{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#aaa}
+
+    section{position:relative}
+    .light{background:#f5f5f3;color:#111}
+    .section-pad{padding:130px 0}
+    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:88px;align-items:start}
+    .section-label{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;color:#2800bb;margin-bottom:24px}
+    h2{font-size:clamp(2.6rem,5.5vw,5.4rem);line-height:.98;letter-spacing:-.055em;margin-bottom:28px}
+    h2 em{font-style:normal;color:#2800bb}
+    .copy p{font-size:1.13rem;line-height:1.75;color:#404040;margin-bottom:22px}
+    blockquote{margin:42px 0 0;padding:28px 0 0;border-top:1px solid #bdbdbd;font-size:1.45rem;line-height:1.45;font-weight:600}
+
+    .statement{padding:120px 0 90px;background:#0b0b0b}
+    .statement h2{max-width:980px}
+    .statement p{max-width:670px;color:#aaa;font-size:1.1rem;line-height:1.7}
+
+    .services{padding:30px 0 130px;background:#0b0b0b}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .card{
+      background:#151515;border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);
+      padding:42px;min-height:520px;display:flex;flex-direction:column;transition:.3s ease;
+    }
+    .card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28)}
+    .card-index{font-size:.8rem;letter-spacing:.2em;color:#888;margin-bottom:38px;text-transform:uppercase}
+    .card h3{font-size:clamp(2rem,4vw,3.6rem);line-height:1.02;letter-spacing:-.045em;margin-bottom:18px}
+    .card > p{color:#aaa;line-height:1.7;max-width:470px}
+    .card ul{list-style:none;padding:28px 0 0;margin:auto 0 0;border-top:1px solid var(--line)}
+    .card li{padding:11px 0;color:#e5e5e5;border-bottom:1px solid rgba(255,255,255,.07)}
+
+    .differential{background:#f5f5f3;color:#111;padding:130px 0}
+   .differential-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    max-width:1100px;
+    margin:0 auto;
+    text-align:center;
+}
+ .visual{
+    aspect-ratio:4/5;
+    overflow:hidden;
+    position:relative;
+    border-radius:24px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.visual img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+    .contact{padding:150px 0 55px;background:#070707;text-align:center}
+    .contact h2{max-width:900px;margin:0 auto 24px}
+    .contact p{color:#aaa;max-width:680px;margin:0 auto 32px;font-size:1.1rem;line-height:1.7}
+    .social{display:inline-block;margin-top:18px;color:#bdbdbd}
+    footer{border-top:1px solid var(--line);margin-top:120px;padding:28px 0 0;display:flex;justify-content:space-between;gap:20px;color:#868686;font-size:.88rem}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .nav{position:absolute;top:82px;left:20px;right:20px;display:none;flex-direction:column;align-items:stretch;background:#111;border:1px solid var(--line);padding:22px;border-radius:20px}
+      .nav.open{display:flex}
+      .menu-btn{display:block}
+      .split,.differential-grid{grid-template-columns:1fr;gap:48px}
+      .cards{grid-template-columns:1fr}
+      .card{min-height:auto}
+      .section-pad,.differential{padding:95px 0}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(calc(100% - 28px),var(--max))}
+      .header-inner{height:72px}
+      .nav{top:72px;left:14px;right:14px}
+      .hero-content{padding-top:88px}
+      h1{font-size:clamp(3rem,17vw,5.2rem)}
+      .hero-actions{flex-direction:column;align-items:stretch}
+      .button{width:100%}
+      .section-pad,.differential{padding:78px 0}
+      .statement{padding:82px 0 60px}
+      .services{padding-bottom:82px}
+      .card{padding:28px;border-radius:20px}
+      footer{flex-direction:column;text-align:left}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="wrap header-inner">
+      <a href="#inicio" class="brand">SOS STUDIO</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#quem">Quem somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#diferencial">Diferencial</a>
+        <a class="button" href="#contato">Falar com a gente</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-content reveal">
+        <span class="eyebrow">Comunicação audiovisual estratégica</span>
+        <h1>Sua marca merece ser vista da forma que ela é.</h1>
+        <p>Ajudamos empresas e empreendedores a comunicar o verdadeiro valor das suas marcas por meio de conteúdos profissionais, estratégicos e que geram resultado.</p>
+        <div class="hero-actions">
+          <a class="button" href="#contato">Falar com a gente</a>
+          <a class="button secondary" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+    
+    </section>
+
+    <section class="light section-pad" id="quem">
+      <div class="wrap split">
+        <div class="reveal">
+          <div class="section-label">Quem somos</div>
+          <h2>Não vendemos vídeos.<br><em>Entregamos posicionamento.</em></h2>
+        </div>
+        <div class="copy reveal">
+          <p>A SOS Studio é uma empresa de comunicação audiovisual estratégica. Para nós, audiovisual não é apenas produzir vídeos bonitos, é uma ferramenta para fortalecer posicionamento, gerar autoridade, criar conexão com o público e impulsionar negócios.</p>
+          <p>Antes de cada produção, buscamos entender os objetivos do cliente para criar conteúdos que façam sentido real para o negócio dele.</p>
+          <blockquote>“O nome SOS não representa um pedido de socorro. Representa a solução que empresas procuram quando precisam comunicar suas marcas de forma profissional.”</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" id="servicos">
+      <div class="wrap reveal">
+        <div class="section-label">O que fazemos</div>
+        <h2>Duas frentes, um mesmo compromisso: produzir conteúdo que fortalece marcas.</h2>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="wrap cards">
+        <article class="card reveal">
+          <div class="card-index">Linha 01</div>
+          <h3>Produção Audiovisual</h3>
+          <p>Para empresas e empreendedores que querem comunicar sua marca com profissionalismo.</p>
+          <ul>
+            <li>Vídeos institucionais</li>
+            <li>Vídeos para redes sociais</li>
+            <li>Reels, Shorts e vídeos curtos</li>
+            <li>Captação de depoimentos</li>
+            <li>Making of</li>
+            <li>Fotografias profissionais</li>
+            <li>Edição e finalização</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-index">Linha 02</div>
+          <h3>Cobertura de Eventos &amp; Storymaker</h3>
+          <p>Para eventos empresariais, treinamentos, palestras e congressos, em tempo real.</p>
+          <ul>
+            <li>Cobertura completa do evento</li>
+            <li>Storymaker</li>
+            <li>Stories em tempo real</li>
+            <li>Bastidores</li>
+            <li>Reels durante o evento</li>
+            <li>Fotografias do evento</li>
+            <li>Entrega rápida dos materiais</li>
+          </ul>
+        </article>
+      </div>
+    <section class="differential" id="diferencial">
+     <div class="wrap differential-grid">
+        <div class="copy reveal">
+          <div class="section-label">Diferencial</div>
+          <h2>Estratégia faz parte de cada projeto, mesmo quando não é vendida à parte.</h2>
+          <p>Antes de cada produção, buscamos entender os objetivos do cliente para criar conteúdos que façam sentido para o seu negócio.</p>
+          <p>Nosso compromisso é produzir conteúdos que fortaleçam marcas, transmitam profissionalismo e gerem valor real para quem assiste, não apenas visualizações.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="wrap reveal">
+        <div class="section-label">Falar com a gente</div>
+        <h2>Vamos comunicar o valor real da sua marca?</h2>
+        <p>Conta pra gente o objetivo do seu negócio e desenhamos juntos a estratégia audiovisual certa para ele.</p>
+        <a class="button" href="https://wa.me/556792837285" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <br>
+        <a class="social" href="https://instagram.com/sos_.studio" target="_blank" rel="noopener">@sos_.studio</a>
+        <footer>
+          <span>© 2026 SOS Studio — Comunicação Audiovisual Estratégica</span>
+          <span>contato@sosestudio.com</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
